@@ -5,7 +5,7 @@
 SCRIPT D'INFÉRENCE — NIDS NSL-KDD
 Modèle champion : pipeline scikit-learn sauvegardé (prétraitement + XGBoost)
 ================================================================================
-Auteurs : GHOUL Sami & BELGHACHE Walid (Université de Béjaïa)
+Auteurs : MANSOUR Abderezak & MAMOUNI Badreddine (Université de Béjaïa)
 
 Le script accepte un fichier NSL-KDD de 41, 42 ou 43 colonnes :
 - 41 colonnes : les variables seules (durée, protocole, ..., dst_host_srv_rerror_rate) ;

@@ -5,7 +5,7 @@
 #
 # ---
 # ### Informations générales
-# - **Auteurs :** GHOUL Sami & BELGHACHE Walid
+# - **Auteurs :** MANSOUR Abderezak & MAMOUNI Badreddine
 # - **Formation :** 4ᵉ année d'ingéniorat, Génie Logiciel — Université de Béjaïa
 # - **Module :** Data Mining & Apprentissage Automatique
 # - **Jeu de données :** NSL-KDD (`KDDTrain+.txt` / `KDDTest+.txt`)

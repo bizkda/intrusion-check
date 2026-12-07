@@ -1,0 +1,4 @@
+# Dépendances uniquement nécessaires à la génération du rapport PDF.
+# Le pipeline de machine learning fonctionne sans ces paquets.
+markdown>=3.5
+weasyprint>=60

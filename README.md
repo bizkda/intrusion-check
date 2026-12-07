@@ -227,6 +227,9 @@ Le volume échangé (`src_bytes`, `dst_bytes`), les compteurs d'hôtes/services 
 ├── notebooks/
 │   ├── 01_eda_and_cleaning.ipynb         # EDA, audit d'intégrité, nettoyage
 │   └── 02_preprocessing_and_baselines.ipynb  # Pipeline, baselines, optimisation, test, SHAP
+├── report/
+│   ├── RAPPORT_TECHNIQUE.md              # Rapport technique complet (NSL-KDD)
+│   └── Rapport_DataMining_NIDS.pdf       # Version PDF générée depuis le Markdown
 ├── results/
 │   ├── cv_experiments.csv                # Résultats CV des neuf expériences
 │   ├── final_metrics.json                # Métriques finales sur KDDTest+
@@ -237,18 +240,20 @@ Le volume échangé (`src_bytes`, `dst_bytes`), les compteurs d'hôtes/services 
 ├── scripts/
 │   ├── 01_eda_and_cleaning.py            # Version script du Notebook 01
 │   ├── 02_preprocessing_and_baselines.py # Version script du Notebook 02
-│   └── build_notebooks.py                # Génération des notebooks depuis les scripts
+│   ├── build_notebooks.py                # Génération des notebooks depuis les scripts
+│   └── build_report.py                   # Génération du rapport PDF depuis le Markdown
 ├── src/
 │   ├── __init__.py
 │   └── nslkdd.py                         # Constantes, chargement, mapping, transformeurs, pipeline
 ├── predict.py                            # Inférence sur fichiers 41/42/43 colonnes
-├── requirements.txt
+├── requirements.txt                      # Dépendances du pipeline de machine learning
+├── requirements-report.txt               # Dépendances optionnelles du rapport PDF
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-Les dossiers `docs/` et `report/` contiennent des documents antérieurs au passage à NSL-KDD ; ils ne sont pas utilisés par le pipeline et ne font pas partie des livrables de cette version.
+Le rapport technique complet est disponible dans `report/RAPPORT_TECHNIQUE.md` et `report/Rapport_DataMining_NIDS.pdf`. Le dossier `docs/` contient des documents de cadrage antérieurs, sans incidence sur le pipeline.
 
 ---
 
@@ -323,6 +328,17 @@ python predict.py --file mon_fichier.csv --threshold 0.7
 
 Si le label est présent, le script affiche l'accuracy, la précision, le rappel, le F1, le FPR, le FNR et les taux de détection par catégorie.
 
+### 7.5 Génération du rapport PDF
+
+Le rapport est rédigé en Markdown dans `report/RAPPORT_TECHNIQUE.md`. Sa version PDF est produite avec les dépendances optionnelles de `requirements-report.txt` :
+
+```bash
+pip install -r requirements-report.txt
+python scripts/build_report.py
+```
+
+Le script met à jour `report/Rapport_DataMining_NIDS.pdf` en conservant les figures du dossier `figures/`.
+
 ---
 
 ## 8. Note sur la comparabilité avec UNSW-NB15
@@ -338,8 +354,8 @@ Les scores obtenus ici **ne sont pas comparables** aux résultats UNSW-NB15 parf
 
 ## Auteurs et affiliation
 
-- **GHOUL Sami**
-- **BELGHACHE Walid**
+- **MANSOUR Abderezak**
+- **MAMOUNI Badreddine**
 
 4ᵉ année d'ingéniorat d'État en Informatique, spécialité Génie Logiciel  
 Faculté des Sciences Exactes, Département d'Informatique  

@@ -10,7 +10,7 @@ Ce module centralise :
   par importance Random Forest ;
 - la construction du pipeline scikit-learn sans fuite de données.
 
-Auteurs : GHOUL Sami & BELGHACHE Walid (Université de Béjaïa)
+Auteurs : MANSOUR Abderezak & MAMOUNI Badreddine (Université de Béjaïa)
 """
 
 from __future__ import annotations
