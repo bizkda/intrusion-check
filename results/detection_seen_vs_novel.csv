@@ -1,0 +1,3 @@
+Statut,Flux dans le test,Détectées,Taux de détection
+Attaques vues au train,9083,7020,0.7728723989871188
+Attaques nouvelles (absentes du train),3750,1492,0.39786666666666665

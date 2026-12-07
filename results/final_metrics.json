@@ -1,0 +1,141 @@
+{
+  "champion": {
+    "modele": "XGBoost",
+    "methode": "Optuna (TPE)",
+    "hyperparametres": "n_estimators=161, max_depth=9, learning_rate=0.12, subsample=0.9251, colsample_bytree=0.7068, min_child_weight=1, reg_alpha=0.001568, reg_lambda=0.01221",
+    "cv_f1_mean": 0.9991043055220373,
+    "cv_f1_std": 0.00020551247881987213,
+    "cv_accuracy_mean": 0.9991664905772758,
+    "cv_precision_mean": 0.9993686253562266,
+    "cv_recall_mean": 0.9988401842060378,
+    "cv_roc_auc_mean": 0.9999894860691114,
+    "search_time_s": 90.75349891499991
+  },
+  "test": {
+    "n_flux": 22544,
+    "accuracy": 0.7962207239176721,
+    "precision": 0.9689243027888447,
+    "recall": 0.6632899555832619,
+    "f1": 0.7874919048940697,
+    "roc_auc": 0.970230942852826,
+    "fpr": 0.028112449799196786,
+    "fnr": 0.3367100444167381,
+    "vrais_negatifs": 9438,
+    "faux_positifs": 273,
+    "faux_negatifs": 4321,
+    "vrais_positifs": 8512,
+    "latence_us_par_flux": 12.666895182749306,
+    "train_time_s": 3.525649845000771,
+    "n_variables_apres_selection": 50
+  },
+  "detection_by_category": [
+    {
+      "Catégorie": "Normal",
+      "Flux dans le test": 9711,
+      "Détectés / corrects": 9438,
+      "Taux": 0.9718875502008032,
+      "Métrique": "Taux de classification correcte (spécificité)"
+    },
+    {
+      "Catégorie": "DoS",
+      "Flux dans le test": 7458,
+      "Détectés / corrects": 6453,
+      "Taux": 0.8652453740949316,
+      "Métrique": "Taux de détection (rappel)"
+    },
+    {
+      "Catégorie": "Probe",
+      "Flux dans le test": 2421,
+      "Détectés / corrects": 1874,
+      "Taux": 0.7740603056588187,
+      "Métrique": "Taux de détection (rappel)"
+    },
+    {
+      "Catégorie": "R2L",
+      "Flux dans le test": 2887,
+      "Détectés / corrects": 175,
+      "Taux": 0.060616556979563564,
+      "Métrique": "Taux de détection (rappel)"
+    },
+    {
+      "Catégorie": "U2R",
+      "Flux dans le test": 67,
+      "Détectés / corrects": 10,
+      "Taux": 0.14925373134328357,
+      "Métrique": "Taux de détection (rappel)"
+    }
+  ],
+  "detection_seen_vs_novel": [
+    {
+      "Statut": "Attaques vues au train",
+      "Flux dans le test": 9083,
+      "Détectées": 7020,
+      "Taux de détection": 0.7728723989871188
+    },
+    {
+      "Statut": "Attaques nouvelles (absentes du train)",
+      "Flux dans le test": 3750,
+      "Détectées": 1492,
+      "Taux de détection": 0.39786666666666665
+    }
+  ],
+  "detection_by_category_status": [
+    {
+      "Catégorie": "DoS",
+      "Statut": "Vue",
+      "Flux": 5741,
+      "Détectées": 5739,
+      "Taux de détection": 0.9996516286361261
+    },
+    {
+      "Catégorie": "DoS",
+      "Statut": "Nouvelle",
+      "Flux": 1717,
+      "Détectées": 714,
+      "Taux de détection": 0.4158415841584158
+    },
+    {
+      "Catégorie": "Probe",
+      "Statut": "Vue",
+      "Flux": 1106,
+      "Détectées": 1106,
+      "Taux de détection": 1.0
+    },
+    {
+      "Catégorie": "Probe",
+      "Statut": "Nouvelle",
+      "Flux": 1315,
+      "Détectées": 768,
+      "Taux de détection": 0.5840304182509506
+    },
+    {
+      "Catégorie": "R2L",
+      "Statut": "Vue",
+      "Flux": 2199,
+      "Détectées": 170,
+      "Taux de détection": 0.07730786721236926
+    },
+    {
+      "Catégorie": "R2L",
+      "Statut": "Nouvelle",
+      "Flux": 688,
+      "Détectées": 5,
+      "Taux de détection": 0.007267441860465116
+    },
+    {
+      "Catégorie": "U2R",
+      "Statut": "Vue",
+      "Flux": 37,
+      "Détectées": 5,
+      "Taux de détection": 0.13513513513513514
+    },
+    {
+      "Catégorie": "U2R",
+      "Statut": "Nouvelle",
+      "Flux": 30,
+      "Détectées": 5,
+      "Taux de détection": 0.16666666666666666
+    }
+  ],
+  "modele_sauvegarde": "models/ids_nslkdd_champion.joblib"
+}

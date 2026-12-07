@@ -1,0 +1,6 @@
+Catégorie,Flux dans le test,Détectés / corrects,Taux,Métrique
+Normal,9711,9438,0.9718875502008032,Taux de classification correcte (spécificité)
+DoS,7458,6453,0.8652453740949316,Taux de détection (rappel)
+Probe,2421,1874,0.7740603056588187,Taux de détection (rappel)
+R2L,2887,175,0.060616556979563564,Taux de détection (rappel)
+U2R,67,10,0.14925373134328357,Taux de détection (rappel)
