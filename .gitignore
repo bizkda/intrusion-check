@@ -1,0 +1,17 @@
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Systèmes d'exploitation / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Sorties temporaires
+*.log
