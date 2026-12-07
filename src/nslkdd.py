@@ -93,8 +93,9 @@ CATEGORICAL_COLUMNS = ["protocol_type", "service", "flag"]
 MODEL_FEATURES = [c for c in FEATURE_COLUMNS if c not in CONSTANT_COLUMNS]
 NUMERIC_FEATURES = [c for c in MODEL_FEATURES if c not in CATEGORICAL_COLUMNS]
 
-# Mapping complet des 37 types d'attaque de NSL-KDD (y compris ceux qui
-# n'apparaissent que dans KDDTest+) vers les quatre familles officielles.
+# Mapping complet des 39 types d'attaque de NSL-KDD (22 présents dans le train,
+# 37 dans le test, dont 17 qui n'apparaissent que dans KDDTest+) vers les
+# quatre familles officielles.
 ATTACK_TYPE_TO_CATEGORY = {
     # Normal
     "normal": "Normal",

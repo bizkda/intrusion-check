@@ -153,8 +153,9 @@ plt.show()
 # ## 4. Familles d'attaque et types présents dans chaque partition
 #
 # NSL-KDD regroupe les attaques en quatre familles : **DoS**, **Probe**, **R2L**
-# et **U2R**. Le mapping complet couvre les 37 types d'attaque, y compris les
-# 17 types qui n'apparaissent que dans `KDDTest+`.
+# et **U2R**. Le mapping complet couvre les 39 types d'attaque (22 dans le
+# train, 37 dans le test), y compris les 17 types qui n'apparaissent que dans
+# `KDDTest+`.
 
 # %%
 def category_table(df: pd.DataFrame, name: str) -> pd.DataFrame:
@@ -380,7 +381,7 @@ print(f"✔ Figure de synthèse        : {FIG_DIR / 'figure1_dataset_overview.pn
 #   **22 544** pour le test.
 # - `difficulty` et la variable constante `num_outbound_cmds` sont supprimées.
 # - La cible binaire est `1` pour toute attaque, `0` pour `normal`.
-# - Les 37 types d'attaque sont couverts par le mapping vers DoS, Probe, R2L, U2R.
+# - Les 39 types d'attaque sont couverts par le mapping vers DoS, Probe, R2L, U2R.
 # - Le test contient **17 types d'attaque absents du train**, ce qui explique sa
 #   difficulté et interdit de le comparer directement aux résultats UNSW-NB15.
 # - Les fichiers nettoyés sont prêts pour le Notebook 02.

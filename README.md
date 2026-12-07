@@ -44,7 +44,7 @@ Le découpage officiel est utilisé tel quel : aucun split aléatoire n'est refa
 - `difficulty` est supprimée.
 - `num_outbound_cmds` est constante (0 partout) et supprimée.
 - `label_binary = 1` si le type d'attaque est différent de `normal`, sinon `0`.
-- Le mapping complet couvre les **37 types d'attaque** de NSL-KDD, y compris les 17 types présents uniquement dans `KDDTest+` : `apache2`, `httptunnel`, `mailbomb`, `mscan`, `named`, `processtable`, `ps`, `saint`, `sendmail`, `snmpgetattack`, `snmpguess`, `sqlattack`, `udpstorm`, `worm`, `xlock`, `xsnoop`, `xterm`.
+- Le mapping complet couvre les **39 types d'attaque** de NSL-KDD (22 présents dans `KDDTrain+`, 37 dans `KDDTest+`), y compris les 17 types présents uniquement dans `KDDTest+` : `apache2`, `httptunnel`, `mailbomb`, `mscan`, `named`, `processtable`, `ps`, `saint`, `sendmail`, `snmpgetattack`, `snmpguess`, `sqlattack`, `udpstorm`, `worm`, `xlock`, `xsnoop`, `xterm`.
 
 ### 1.3 Pipeline sans fuite
 
