@@ -1,34 +1,87 @@
 # NIDS — Optimisation d'hyperparamètres sur NSL-KDD
 
-## Sujet et objectif
-Ce projet applique le Data Mining à la **détection d'intrusions réseau** (contexte Sécurité). Il compare des modèles de classification puis étudie l'effet de plusieurs méthodes d'optimisation d'hyperparamètres sur XGBoost.
+Projet de Data Mining : détection d'intrusions réseau en classification binaire
+(Normal / Attaque) sur le découpage officiel NSL-KDD `KDDTrain+` / `KDDTest+`.
+Le rapport final est disponible dans **`reports/rapport.pdf`**.
 
-## Démarche
-1. Charger les partitions officielles `KDDTrain+` et `KDDTest+` de NSL-KDD.
-2. Nettoyer les données et construire la cible binaire Normal/Attaque.
-3. Prétraiter dans un pipeline sans fuite : encodage, standardisation, filtrage de corrélation et sélection de variables.
-4. Comparer trois algorithmes avec leurs paramètres par défaut : Decision Tree, Random Forest et XGBoost.
-5. Optimiser XGBoost par **Grid Search**, **Random Search** et **Optuna/TPE**.
-6. Comparer F1-score moyen, dispersion et temps de recherche sur validation croisée stratifiée à 5 plis.
-7. Choisir le champion uniquement sur `KDDTrain+`, puis effectuer une évaluation finale unique sur `KDDTest+`.
+## Installation
 
-## Résultats
-Tableaux dans `results/`, figures dans `figures/`, rapport dans `reports/RAPPORT.md`. Champion en CV : XGBoost + Grid Search (F1 CV 0,9990). Sur `KDDTest+`, F1 = 0,79 (0,805 pour le baseline XGBoost) : l'optimisation n'améliore pas le test par rapport au baseline XGBoost (voir `results/test_comparison.csv`).
+Depuis la racine du projet, avec Conda (environnement recommandé) :
+
+```bash
+conda env create -f environment.yml
+conda activate intrusion-detection
+```
+
+Sinon, avec `pip` :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Utilisation
+
+Toujours lancer les commandes depuis la racine du projet.
+
+### 1. Lire le rapport
+
+Ouvrir `reports/rapport.pdf`.
+
+### 2. Exécuter les notebooks
+
+Dans Jupyter, ouvrir les notebooks dans l'ordre :
+
+1. `notebooks/01_eda_and_cleaning.ipynb` — exploration et nettoyage des données ;
+2. `notebooks/02_preprocessing_baselines_optimisation_evaluation.ipynb` — pipeline,
+   baselines, optimisation des hyperparamètres et évaluation sur `KDDTest+` ;
+   ce notebook entraîne et sauvegarde le modèle champion ;
+3. `notebooks/03_prediction_demo.ipynb` — démonstration de prédiction avec le
+   modèle sauvegardé.
+
+Ils peuvent aussi être exécutés en ligne de commande :
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda_and_cleaning.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocessing_baselines_optimisation_evaluation.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_prediction_demo.ipynb
+```
+
+### 3. Relancer les expériences complémentaires
+
+Le script suivant recalcule la validation groupée, la validation croisée répétée
+avec tests de Wilcoxon, l'ajustement du seuil et la pondération des familles rares
+(environ 3 à 4 minutes) :
+
+```bash
+python scripts/ameliorations.py
+```
+
+### 4. Utiliser le modèle champion dans son propre code
+
+```python
+import joblib
+
+from src.nslkdd import add_attack_metadata, read_nslkdd_file, xy_from_dataframe
+
+artifact = joblib.load("models/ids_nslkdd_champion.joblib")
+pipeline = artifact["pipeline"]
+
+df = add_attack_metadata(read_nslkdd_file("data/KDDTest+.txt"))
+X, _ = xy_from_dataframe(df)
+
+predictions = pipeline.predict(X)          # 0 = Normal, 1 = Attaque
+probabilites = pipeline.predict_proba(X)[:, 1]
+```
 
 ## Arborescence
-- `data/` : données NSL-KDD brutes et nettoyées
-- `notebooks/01_eda_and_cleaning.ipynb` : exploration et nettoyage
-- `notebooks/02_preprocessing_baselines_optimisation_evaluation.ipynb` : pipeline, baselines, optimisations, évaluation finale
-- `notebooks/03_prediction_demo.ipynb` : démonstration de prédiction avec le modèle champion
-- `src/nslkdd.py` : fonctions et transformateurs du dataset
-- `reports/` : rapport final
-- `models/` : modèle champion sauvegardé
-- `results/` : tableaux de résultats et métriques finales
-- `figures/` : graphiques d'évaluation
 
-## Installation et exécution
-```bash
-conda env create -f environment.yml && conda activate intrusion-detection
-jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocessing_baselines_optimisation_evaluation.ipynb
-```
-Les données sont incluses dans `data/` (`KDDTrain+.txt`, `KDDTest+.txt`). Lancer depuis la racine du projet.
+- `data/` : jeux NSL-KDD bruts et versions nettoyées (Parquet) ;
+- `notebooks/` : exploration, pipeline complet et démonstration de prédiction ;
+- `src/nslkdd.py` : fonctions de chargement, de prétraitement et du pipeline ;
+- `scripts/ameliorations.py` : expériences complémentaires ;
+- `models/ids_nslkdd_champion.joblib` : modèle champion sauvegardé ;
+- `results/` : résultats des expériences (CSV et métriques JSON) ;
+- `figures/` : figures du rapport ;
+- `reports/rapport.pdf` : rapport final.
