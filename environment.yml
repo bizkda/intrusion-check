@@ -1,0 +1,17 @@
+name: intrusion-detection
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - scipy
+  - pyarrow
+  - jupyter
+  - pip
+  - pip:
+      - optuna
+      - xgboost

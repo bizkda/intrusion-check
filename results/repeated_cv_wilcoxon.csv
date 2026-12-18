@@ -1,0 +1,8 @@
+Configuration,F1 moyen (2x5 plis),p vs champion (Grid Search),p vs baseline XGBoost,"Significatif < 0,05 vs champion"
+XGBoost | Optuna (TPE),0.9990360297504827,0.845703125,0.16015625,False
+XGBoost | Grid Search,0.9990318554153376,1.0,0.12890625,False
+XGBoost | Baseline (défaut),0.9989721189868048,0.12890625,1.0,False
+XGBoost | Random Search,0.9989293557209666,0.01953125,0.130859375,True
+Random Forest | Baseline (défaut),0.9987754564927052,0.005859375,0.009765625,True
+Arbre de décision | Baseline (défaut),0.9980853781601393,0.001953125,0.001953125,True
+Régression logistique | Baseline (défaut),0.9680274774353818,0.001953125,0.001953125,True

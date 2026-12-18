@@ -1,0 +1,6 @@
+Catégorie,Flux dans KDDTrain+,Détectés / corrects,Taux,Métrique
+Normal,67343,67312,0.9995396700473694,Taux de classification correcte (spécificité)
+DoS,45927,29917,0.6514033139547543,Taux de détection (rappel)
+Probe,11656,10524,0.9028826355525051,Taux de détection (rappel)
+R2L,995,29,0.02914572864321608,Taux de détection (rappel)
+U2R,52,11,0.21153846153846154,Taux de détection (rappel)

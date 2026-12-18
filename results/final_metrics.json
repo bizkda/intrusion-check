@@ -1,67 +1,67 @@
 {
   "champion": {
     "modele": "XGBoost",
-    "methode": "Optuna (TPE)",
-    "hyperparametres": "n_estimators=161, max_depth=9, learning_rate=0.12, subsample=0.9251, colsample_bytree=0.7068, min_child_weight=1, reg_alpha=0.001568, reg_lambda=0.01221",
-    "cv_f1_mean": 0.9991043055220373,
-    "cv_f1_std": 0.00020551247881987213,
-    "cv_accuracy_mean": 0.9991664905772758,
-    "cv_precision_mean": 0.9993686253562266,
-    "cv_recall_mean": 0.9988401842060378,
-    "cv_roc_auc_mean": 0.9999894860691114,
-    "search_time_s": 90.75349891499991
+    "methode": "Grid Search",
+    "hyperparametres": "n_estimators=300, max_depth=6, learning_rate=0.1",
+    "cv_f1_mean": 0.999018986367826,
+    "cv_f1_std": 0.0002444737716019731,
+    "cv_accuracy_mean": 0.9990871088025115,
+    "cv_precision_mean": 0.9992662202084022,
+    "cv_recall_mean": 0.9987719597475694,
+    "cv_roc_auc_mean": 0.9999852033486422,
+    "search_time_s": 337.14737178700125
   },
   "test": {
     "n_flux": 22544,
-    "accuracy": 0.7962207239176721,
-    "precision": 0.9689243027888447,
-    "recall": 0.6632899555832619,
-    "f1": 0.7874919048940697,
-    "roc_auc": 0.970230942852826,
-    "fpr": 0.028112449799196786,
-    "fnr": 0.3367100444167381,
-    "vrais_negatifs": 9438,
-    "faux_positifs": 273,
-    "faux_negatifs": 4321,
-    "vrais_positifs": 8512,
-    "latence_us_par_flux": 12.666895182749306,
-    "train_time_s": 3.525649845000771,
+    "accuracy": 0.8009669978708304,
+    "precision": 0.9686657681940701,
+    "recall": 0.6720953791007559,
+    "f1": 0.7935777706215209,
+    "roc_auc": 0.966545054995952,
+    "fpr": 0.028730305838739572,
+    "fnr": 0.32790462089924416,
+    "vrais_negatifs": 9432,
+    "faux_positifs": 279,
+    "faux_negatifs": 4208,
+    "vrais_positifs": 8625,
+    "latence_us_par_flux": 12.660238511309075,
+    "train_time_s": 11.520506466998995,
     "n_variables_apres_selection": 50
   },
   "detection_by_category": [
     {
       "Catégorie": "Normal",
       "Flux dans le test": 9711,
-      "Détectés / corrects": 9438,
-      "Taux": 0.9718875502008032,
+      "Détectés / corrects": 9432,
+      "Taux": 0.9712696941612604,
       "Métrique": "Taux de classification correcte (spécificité)"
     },
     {
       "Catégorie": "DoS",
       "Flux dans le test": 7458,
-      "Détectés / corrects": 6453,
-      "Taux": 0.8652453740949316,
+      "Détectés / corrects": 6582,
+      "Taux": 0.8825422365245374,
       "Métrique": "Taux de détection (rappel)"
     },
     {
       "Catégorie": "Probe",
       "Flux dans le test": 2421,
-      "Détectés / corrects": 1874,
-      "Taux": 0.7740603056588187,
+      "Détectés / corrects": 1854,
+      "Taux": 0.7657992565055762,
       "Métrique": "Taux de détection (rappel)"
     },
     {
       "Catégorie": "R2L",
       "Flux dans le test": 2887,
-      "Détectés / corrects": 175,
-      "Taux": 0.060616556979563564,
+      "Détectés / corrects": 176,
+      "Taux": 0.060962937305161065,
       "Métrique": "Taux de détection (rappel)"
     },
     {
       "Catégorie": "U2R",
       "Flux dans le test": 67,
-      "Détectés / corrects": 10,
-      "Taux": 0.14925373134328357,
+      "Détectés / corrects": 13,
+      "Taux": 0.19402985074626866,
       "Métrique": "Taux de détection (rappel)"
     }
   ],
@@ -69,14 +69,14 @@
     {
       "Statut": "Attaques vues au train",
       "Flux dans le test": 9083,
-      "Détectées": 7020,
-      "Taux de détection": 0.7728723989871188
+      "Détectées": 7021,
+      "Taux de détection": 0.7729824947704503
     },
     {
       "Statut": "Attaques nouvelles (absentes du train)",
       "Flux dans le test": 3750,
-      "Détectées": 1492,
-      "Taux de détection": 0.39786666666666665
+      "Détectées": 1604,
+      "Taux de détection": 0.42773333333333335
     }
   ],
   "detection_by_category_status": [
@@ -91,8 +91,8 @@
       "Catégorie": "DoS",
       "Statut": "Nouvelle",
       "Flux": 1717,
-      "Détectées": 714,
-      "Taux de détection": 0.4158415841584158
+      "Détectées": 843,
+      "Taux de détection": 0.49097262667443214
     },
     {
       "Catégorie": "Probe",
@@ -105,36 +105,36 @@
       "Catégorie": "Probe",
       "Statut": "Nouvelle",
       "Flux": 1315,
-      "Détectées": 768,
-      "Taux de détection": 0.5840304182509506
+      "Détectées": 748,
+      "Taux de détection": 0.5688212927756654
     },
     {
       "Catégorie": "R2L",
       "Statut": "Vue",
       "Flux": 2199,
-      "Détectées": 170,
-      "Taux de détection": 0.07730786721236926
+      "Détectées": 169,
+      "Taux de détection": 0.0768531150522965
     },
     {
       "Catégorie": "R2L",
       "Statut": "Nouvelle",
       "Flux": 688,
-      "Détectées": 5,
-      "Taux de détection": 0.007267441860465116
+      "Détectées": 7,
+      "Taux de détection": 0.010174418604651164
     },
     {
       "Catégorie": "U2R",
       "Statut": "Vue",
       "Flux": 37,
-      "Détectées": 5,
-      "Taux de détection": 0.13513513513513514
+      "Détectées": 7,
+      "Taux de détection": 0.1891891891891892
     },
     {
       "Catégorie": "U2R",
       "Statut": "Nouvelle",
       "Flux": 30,
-      "Détectées": 5,
-      "Taux de détection": 0.16666666666666666
+      "Détectées": 6,
+      "Taux de détection": 0.2
     }
   ],
   "modele_sauvegarde": "models/ids_nslkdd_champion.joblib"

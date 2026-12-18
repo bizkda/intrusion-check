@@ -398,7 +398,7 @@ def build_preprocessor(
     )
 
 
-def build_pipeline(estimator, use_cache: bool = True, **preprocessor_kwargs) -> Pipeline:
+def build_pipeline(estimator, use_cache: bool = False, **preprocessor_kwargs) -> Pipeline:
     """Assemble le prétraitement sans fuite et un estimateur scikit-learn."""
     return Pipeline(
         steps=[
